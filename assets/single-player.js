@@ -24,7 +24,7 @@
   let pointerStart = null, ignoreClickUntil = 0;
   let coverCueTimer = 0;
   const selected = () => tracks[Math.max(0, active)];
-  const shareUrl = () => 'https://yoxall.net/' + (active >= 0 ? '?track=' + encodeURIComponent(selected().id) : '');
+  const shareUrl = () => 'https://yoxall.net/radio/' + (active >= 0 ? '?track=' + encodeURIComponent(selected().id) : '');
   function announce(text) { if (status.textContent !== text) status.textContent = text; }
   function time(value) {
     const seconds = Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
@@ -180,7 +180,7 @@
     renderTrack();
     if (moveRecordFocus) recordBrowser.focus({preventScroll: true});
     if (updateUrl) {
-      try { history.replaceState(null, '', '/?track=' + encodeURIComponent(selected().id)); } catch {}
+      try { history.replaceState(null, '', '/radio/?track=' + encodeURIComponent(selected().id)); } catch {}
     }
     if (autoplay) play();
     else {

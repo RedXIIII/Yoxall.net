@@ -1,5 +1,5 @@
 'use strict';
-// Temporary music takeover. The archive remains on the pre-joke backup branch.
+// Planner FM radio section. The map homepage and other tools are preserved.
 const fs = require('node:fs');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
@@ -41,16 +41,16 @@ const page = `<!doctype html>
   <meta property="og:type" content="music.album">
   <meta property="og:title" content="Planner FM — The Planning Sessions">
   <meta property="og:description" content="${tracks.length} lyric-inspired sleeves. One very full diary. Full diary. Full volume.">
-  <meta property="og:url" content="https://yoxall.net/">
+  <meta property="og:url" content="https://yoxall.net/radio/">
   <meta property="og:image" content="https://yoxall.net/assets/planner-fm-estate-sessions.jpg">
   <meta property="og:image:alt" content="Original Planner FM intro cover">
   <meta property="og:image:width" content="1254"><meta property="og:image:height" content="1254">
   <meta name="twitter:card" content="summary_large_image">
   <title>Planner FM — The Planning Sessions</title>
-  <link rel="canonical" href="https://yoxall.net/">
+  <link rel="canonical" href="https://yoxall.net/radio/">
   <link rel="icon" href="/assets/single-icon.svg?v=crate1" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/single.css?v=tools1">
-  <script src="/assets/single-player.js?v=amanda1" defer></script>
+  <script src="/assets/single-player.js?v=radio2-amanda1" defer></script>
   <script src="/assets/deck-visualizer.js?v=deck2" defer></script>
   <script src="/assets/meme-dancer.js?v=5" defer></script>
 </head>
@@ -58,7 +58,7 @@ const page = `<!doctype html>
   <a class="skip-link" href="#main">Skip to the records</a>
   <div id="ambient-art" class="ambient" aria-hidden="true"></div>
   <div class="page-shell">
-    <header class="masthead"><a class="station-brand" href="/" aria-label="Planner FM home">${mark}<span>PLANNER <b>FM</b></span></a><span class="masthead-note">INDEPENDENT PLANNER RADIO</span><nav aria-label="Release navigation"><a href="#tracklist">TRACKLIST</a><a id="lyrics-nav" href="#lyrics">LYRICS</a><a class="notes-nav" href="#sleeve-notes">SLEEVE NOTES</a></nav><span class="edition"><i aria-hidden="true"></i> PF–001</span></header>
+    <header class="masthead"><a class="station-brand" href="/radio/" aria-label="Planner FM home">${mark}<span>PLANNER <b>FM</b></span></a><span class="masthead-note">INDEPENDENT PLANNER RADIO</span><nav aria-label="Release navigation"><a href="/">MAP</a><a href="#tracklist">TRACKLIST</a><a id="lyrics-nav" href="#lyrics">LYRICS</a><a class="notes-nav" href="#sleeve-notes">SLEEVE NOTES</a></nav><span class="edition"><i aria-hidden="true"></i> PF–001</span></header>
     <main id="main">
       <section class="release" aria-labelledby="release-title">
         <div class="record-column">
@@ -86,7 +86,7 @@ const page = `<!doctype html>
             </div><a id="music-fallback" class="fallback-link" href="${escape(first.src)}" target="_blank" rel="noopener" hidden>Open the track directly ↗</a><p id="music-status" class="sr-only" role="status" aria-live="polite"></p>
           </section>
           <div class="release-actions"><button id="share-single" type="button" hidden>PASS THE FREQUENCY ↗</button><a id="download-track" href="${escape(first.src)}" download="${escape(first.downloadName)}">TAKE THE TRACK ↓</a></div>
-          <label id="share-fallback" class="share-fallback" hidden>Copy this track link<input id="share-url" type="text" value="https://yoxall.net/" readonly></label>
+          <label id="share-fallback" class="share-fallback" hidden>Copy this track link<input id="share-url" type="text" value="https://yoxall.net/radio/" readonly></label>
           <div class="release-annotation"><p class="hero-aside"><span>FULL DIARY.</span> FULL VOLUME.<small>Please hold. Your bassline is important to us.</small></p><span class="parental-advisory" role="img" aria-label="Parental advisory: explicit lyrics"><svg viewBox="0 0 100 64" aria-hidden="true" focusable="false"><rect width="100" height="64" fill="#e4e8eb"/><text x="50" y="18" text-anchor="middle" textLength="90" lengthAdjust="spacingAndGlyphs" font-family="Impact, Arial Black, sans-serif" font-weight="700" font-size="19" fill="#080a0d">PARENTAL</text><rect x="2" y="23" width="96" height="24" fill="#080a0d"/><text x="50" y="42" text-anchor="middle" textLength="88" lengthAdjust="spacingAndGlyphs" font-family="Impact, Arial Black, sans-serif" font-weight="700" font-size="23" fill="#fff">ADVISORY</text><text x="50" y="59" text-anchor="middle" textLength="90" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="700" font-size="8" fill="#080a0d">EXPLICIT LYRICS</text></svg></span></div>
         </section>
       </section>
@@ -97,17 +97,20 @@ const page = `<!doctype html>
         <aside class="sleeve-notes" id="sleeve-notes"><span class="eyebrow">FROM THE REPAIRS DESK TO THE DECKS</span><h2>Phones down.<br><em>Bass up.</em></h2><p>Missed calls. Full diaries. Filthy basslines.<br>The soundtrack to keeping the job board moving.</p><div class="crew-stamp"><span>PLANNING<br><b>TEAM</b></span><small>ON SHIFT<br>OFF THE DIAL</small></div><div class="liner-note"><span>NO ACTUAL RADIO LICENCE WAS HARMED</span><p>For the crew. For the group chat.<br>And, occasionally, at Darren’s expense.</p></div></aside>
       </div>
     </main>
-    <nav class="release-tools" aria-label="Yoxall tools"><span>AFTER HOURS / THE WORKSHOP</span><a href="/print/">Print Lab <small>Images into lithophanes</small></a><a href="/god/">Westwatch <small>The South West, live</small></a></nav>
-    <footer class="release-footer"><a href="/">PLANNER FM <span>/ PLANNING SESSIONS</span></a><span>THE DIARY’S FULL. THE FREQUENCY’S OPEN.</span><span class="catalogue">PF–001 / ${tracks.length} TRANSMISSIONS<a class="node-easter-egg" href="https://media.yoxall.net/" target="_blank" rel="noopener" aria-label="Open Yoxage Net access terminal in a new tab" title="Carrier detected."><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 6 6 6-6 6m9 0h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span></footer>
+    <nav class="release-tools" aria-label="Yoxall tools"><span>AFTER HOURS / THE WORKSHOP</span><a href="/print/">Print Lab <small>Images into lithophanes</small></a><a href="/">Westwatch <small>The South West, live</small></a></nav>
+    <footer class="release-footer"><a href="/radio/">PLANNER FM <span>/ PLANNING SESSIONS</span></a><span>THE DIARY’S FULL. THE FREQUENCY’S OPEN.</span><span class="catalogue">PF–001 / ${tracks.length} TRANSMISSIONS<a class="node-easter-egg" href="https://media.yoxall.net/" target="_blank" rel="noopener" aria-label="Open Yoxage Net access terminal in a new tab" title="Carrier detected."><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 6 6 6-6 6m9 0h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></span></footer>
   <aside id="meme-dancer" class="meme-dancer" data-meme="girl" aria-label="Off-the-clock memes" hidden><div id="dancer-panel" class="dancer-panel"><span id="meme-label" class="sr-only">OFF THE CLOCK</span><button id="dancer-hide" class="dancer-close" type="button" aria-label="Hide memes" title="Hide memes">×</button><video id="dancer-video" class="meme-video" data-src="/assets/planner-fm-dancer.mp4" muted playsinline preload="none" width="320" height="320" aria-hidden="true"></video><video id="cat-video" class="meme-video meme-cat" data-src="/assets/planner-fm-vibe-cat.mp4" muted playsinline preload="none" width="320" height="320" aria-hidden="true" hidden></video><video id="ankha-video" class="meme-video" data-src="/assets/planner-fm-ankha.mp4" muted playsinline preload="none" width="320" height="320" aria-hidden="true" hidden></video></div><button id="dancer-show" class="dancer-show" type="button" hidden>SHOW MEMES ↗</button></aside>
   <a class="archive-easter-egg" href="/the-record/" aria-label="Open The Record archive" title="Some files never stay buried."><svg viewBox="0 0 40 48" fill="none" aria-hidden="true"><path d="M20 2C9 2 3 10 3 20c0 11 10 23 17 26 7-3 17-15 17-26C37 10 31 2 20 2Z" fill="#183a30" stroke="#6a947a" stroke-width="1.2"/><path d="M7 19c8-1 11 5 11 13-7-1-11-6-11-13Zm26 0c-8-1-11 5-11 13 7-1 11-6 11-13Z" fill="#0a1016" stroke="#665582" stroke-width="1.3"/><path d="m18 35-1 2m5-2 1 2m-6 3c2-1 4-1 6 0" stroke="#749582" stroke-width="1.3" stroke-linecap="round"/></svg></a>
   </div><script id="track-data" type="application/json">${playerData}</script>
 </body>
 </html>
 `;
-const pages = execFileSync('git', ['ls-files', '-z'], {cwd: root, encoding: 'utf8'}).split('\0').filter(file => file.endsWith('.html') && !['the-record/','print/','god/'].some(prefix=>file.startsWith(prefix)));
-if (!pages.includes('index.html') || !pages.includes('404.html')) throw Error('Expected homepage and fallback are missing');
+const pages = execFileSync('git', ['ls-files', '-z'], {cwd: root, encoding: 'utf8'}).split('\0').filter(file => file.endsWith('.html') && file !== 'index.html' && !['the-record/','print/','god/','radio/'].some(prefix=>file.startsWith(prefix)));
+if (!pages.includes('404.html')) throw Error('Expected fallback is missing');
+fs.mkdirSync(path.join(root,'radio'),{recursive:true});
+fs.writeFileSync(path.join(root,'radio/index.html'),page);
+fs.writeFileSync(path.join(root,'assets/radio-catalogue.json'),playerData+'\n');
 for (const file of pages) fs.writeFileSync(path.join(root, file), page);
 fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
-fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://yoxall.net/</loc></url></urlset>\n');
+fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://yoxall.net/</loc></url><url><loc>https://yoxall.net/radio/</loc></url></urlset>\n');
 console.log('Applied the Planner FM record crate to ' + pages.length + ' routes.');

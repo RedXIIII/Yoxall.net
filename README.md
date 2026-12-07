@@ -66,3 +66,6 @@ Run `node meme-test.cjs` to verify the memes’ random turn lengths, random cent
 ## Yoxall tools
 
 Print Lab is served at /print/ and Westwatch at /god/, with no subdomain or DNS changes. The root album links to both in its workshop navigation. Print Lab source and mesh tests are in ../side-projects/print-lab; publish/print contains only the browser app and licensed libraries. Westwatch embeds the existing public hosted service, which permits framing only by itself and yoxall.net / www.yoxall.net. The music generator excludes both tool directories as well as the restored archive.
+
+## Homepage / radio split (December 2026)
+`index.html` is now the Westwatch map wrapper, with `/assets/map-home.css` and `/assets/map-radio.js`. The audio mini player reads `/assets/radio-catalogue.json`, regenerated from the existing release catalogue by `node temporary-joke.cjs`. That generator now writes `/radio/index.html` plus legacy music fallback pages and explicitly excludes the map homepage, `/radio/`, `/god/`, `/print/` and `/the-record/`. Do not run the legacy `build.cjs` for this structure. Old root `?track=` links redirect to `/radio/?track=`. Downloads retain their existing track-name / yoxall.net filenames and asset URLs. `/god/` redirects to the root map. The original archive and media.yoxall.net are unchanged. No DNS changes are needed.
