@@ -226,3 +226,5 @@ h1{font-size:clamp(50px,6.1vw,85px)}
 .is-playing .record-play-mark::before{content:'PAUSE'}
 .cover-cue-dismissed .record-card.is-active .record-select:focus-visible .record-play-mark{opacity:1}
 @media(max-width:480px){.record-play-mark{width:62px;height:62px}.record-card.is-active .record-play-mark{font-size:23px}.is-playing .record-card.is-active .record-play-mark::after{width:18px;height:22px;border-left-width:5px;border-right-width:5px}.record-play-mark::before{font-size:8px}}
+
+.release-tools{display:flex;align-items:center;gap:32px;padding:28px 0;border-top:1px solid #2a3942;margin-top:35px}.release-tools>span{font-size:10px;letter-spacing:.12em;color:#91aaa6}.release-tools a{color:#c2e3d2;font-size:16px;text-decoration:none}.release-tools a small{display:block;color:#91a3ae;font-size:12px;margin-top:5px}.release-tools a:hover{color:#fff}.release-tools a:focus-visible{outline:2px solid #dabb87;outline-offset:6px}@media(max-width:600px){.release-tools{flex-wrap:wrap;gap:22px}.release-tools>span{width:100%}}

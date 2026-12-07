@@ -1,0 +1,7 @@
+import {template,makeBlade,fanBounds,stl,modelXML} from './geometry.js';
+import {zipSync,strToU8} from './vendor/fflate.js';
+self.onmessage=({data})=>{try{const {settings:s,images,id,action,split}=data,base=template(s),bounds=fanBounds(s),meshes=[];for(let i=0;i<s.count;i++){meshes.push(makeBlade(s,base,i,images[s.mode==='individual'?i:0]||images[0],bounds));self.postMessage({id,progress:(i+1)/s.count});}
+ if(action==='stl'){const bytes=stl(meshes);self.postMessage({id,result:bytes,type:'stl'},[bytes]);}
+ else if(action==='3mf'){const bytes=zipSync({'[Content_Types].xml':strToU8('<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'),'_rels/.rels':strToU8('<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'),'3D/3dmodel.model':strToU8(modelXML(meshes,split))},{level:3});self.postMessage({id,result:bytes,type:'3mf'},[bytes.buffer]);}
+ else self.postMessage({id,meshes,bounds},meshes.flatMap(m=>[m.positions.buffer,m.indices.buffer]));
+ }catch(error){self.postMessage({id,error:error.message});}};
