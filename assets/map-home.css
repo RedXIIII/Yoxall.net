@@ -4,3 +4,7 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .mini-volume{display:flex;align-items:center;gap:10px;margin:4px 0 14px;color:#a9c8b8;font:.8rem Consolas,monospace}.mini-volume input{flex:1;min-width:0;width:100%;height:24px;margin:0;accent-color:#8ce9b3;cursor:pointer}.mini-volume output{min-width:4ch;text-align:right;color:#8ce9b3;font-size:.75rem}
+
+.site-is-fullscreen .sitebar{justify-content:flex-end;background:transparent;border:0;backdrop-filter:none;pointer-events:none}.site-is-fullscreen .sitebar>*{pointer-events:auto}.site-is-fullscreen .sitebrand,.site-is-fullscreen .sitebar nav{display:none}
+
+.site-is-fullscreen .radio-panel{position:fixed;top:47px;right:10px;width:min(300px,calc(100vw - 20px));max-height:calc(100dvh - 65px);overflow-y:auto}
