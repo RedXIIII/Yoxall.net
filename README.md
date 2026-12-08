@@ -73,3 +73,5 @@ Print Lab is served at /print/ and Westwatch at /god/, with no subdomain or DNS 
 Privacy restriction, 8 December 2026: the homepage now links to the owner-only Westwatch Site through a top-level sign-in flow. It no longer embeds the private app. The mini radio supports a missing map iframe. Keep the Site audience restricted; a public wrapper is not an access control. Radio permissions are a separate review.
 
 The owner subsequently requested a single Admin/password login. The map entry copy now reflects that login; the map Worker protects its own routes and data before platform public access is enabled. Credentials remain server-side.
+
+Public map restored at the root. LiveWest sign-in opens the hosted map directly; its secure first-party session unlocks workbook-derived coverage, staff references and team tools. Public regional data and route planning remain available without login. The workbook dataset remains server-protected and is never published to this static repository.
