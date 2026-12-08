@@ -75,3 +75,5 @@ Privacy restriction, 8 December 2026: the homepage now links to the owner-only W
 The owner subsequently requested a single Admin/password login. The map entry copy now reflects that login; the map Worker protects its own routes and data before platform public access is enabled. Credentials remain server-side.
 
 Public map restored at the root. LiveWest sign-in opens the hosted map directly; its secure first-party session unlocks workbook-derived coverage, staff references and team tools. Public regional data and route planning remain available without login. The workbook dataset remains server-protected and is never published to this static repository.
+
+Map and sign-in now use the existing HTTPS bridge at `media.yoxall.net/map/`; the homepage embeds it while keeping the browser at `yoxall.net`. Sign-in opens at the bridge origin, then returns to the homepage with a same-site secure session. No DNS changes. This route depends on the home PC and its HTTPS service remaining online. Jellyfin routes are retained.
