@@ -1,5 +1,146 @@
 [
   {
+    "id": "three-in-the-morning",
+    "title": "Three In The Morning",
+    "subtitle": "After hours. No sleep. Bass deep.",
+    "station": "PLANNER FM / AFTER HOURS",
+    "src": "/assets/three-in-the-morning.mp3",
+    "duration": 218.09,
+    "downloadName": "Three In The Morning - yoxall.net.mp3",
+    "lyrics": [
+      {
+        "name": "Intro",
+        "note": "Vinyl crackle, distant thunder, deep distorted voice",
+        "lines": [
+          "Yeah...",
+          "Three in the fucking morning.",
+          "House is quiet.",
+          "For about five minutes.",
+          "Planner FM...",
+          "After hours."
+        ]
+      },
+      {
+        "name": "DROP",
+        "note": "Filthy distorted 808, sinister phonk cowbell",
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "note": "Dark Cockney grime flow",
+        "lines": [
+          "Three-year-old girl, little angel in bed,",
+          "Never slept a full night, doing in my head!",
+          "Up at one, up at three, up at four,",
+          "Little feet coming padding across the floor.",
+          "",
+          "Six-year-old boy, little whirlwind of fun,",
+          "Solid as a nut, yeah, that's my son!",
+          "Absolute handful, heart made of gold,",
+          "Wouldn't swap either for the world, I'm told."
+        ]
+      },
+      {
+        "name": "Hook",
+        "note": "Deep aggressive vocals, crushing bass",
+        "lines": [
+          "NO SLEEP! (NAH!)",
+          "NO REST! (WHAT!)",
+          "THREE HOURS DOWN!",
+          "AND I'M DOING MY BEST!",
+          "",
+          "WORK TIRED! (OI!)",
+          "HOME TIRED! (YEAH!)",
+          "EVERYBODY'S SLEEPING!",
+          "BUT I'M STILL FUCKING WIRED!"
+        ]
+      },
+      {
+        "name": "Instrumental",
+        "note": "Distorted cowbell riff, sliding 808",
+        "lines": []
+      },
+      {
+        "name": "Verse 2",
+        "note": "Rapid gritty flow",
+        "lines": [
+          "Clock in at work, eyes half shut,",
+          "Another damn job, another fucking rut!",
+          "Damp on the ceiling, mould on the wall,",
+          "Deadlines ticking and the customers call.",
+          "",
+          "Back through the door, dad mode engaged,",
+          "Running on fumes but I'm back on the stage!",
+          "Dinner, bath, bedtime fight,",
+          "Love the little bastards with all of my might!"
+        ]
+      },
+      {
+        "name": "DJ Rewind",
+        "note": "Deep pitch-shifted voice",
+        "lines": [
+          "WHEEL IT!",
+          "ONE MORE TIME!",
+          "NOBODY FUCKING SLEEPS ROUND HERE!"
+        ]
+      },
+      {
+        "name": "DROP",
+        "note": "Enormous distorted sub-bass",
+        "lines": []
+      },
+      {
+        "name": "Verse 3",
+        "note": "Lower voice, dark rolling flow",
+        "lines": [
+          "House goes quiet, everyone's out,",
+          "Finally some peace, no kids about.",
+          "Headphones on, let the bassline rip,",
+          "Roll up a spliff, take a slow little hit.",
+          "",
+          "Smoke for the pain, let the mind unwind,",
+          "Another filthy bassline taking shape in my mind.",
+          "No sleep, no rest, but I've still got love,",
+          "Two little angels and the stars above."
+        ]
+      },
+      {
+        "name": "Final Hook",
+        "note": "Aggressive layered MC chants",
+        "lines": [
+          "NO SLEEP! (NAH!)",
+          "NO REST! (WHAT!)",
+          "HOUSE FULL OF LOVE!",
+          "AND I'M FUCKING KNACKERED!",
+          "",
+          "NO SLEEP! (OI!)",
+          "BASS DEEP! (BOH!)",
+          "THREE IN THE MORNING!",
+          "AND THE WHOLE HOUSE SLEEPS!"
+        ]
+      },
+      {
+        "name": "Outro",
+        "note": "Beat strips back to cowbell and sub",
+        "lines": [
+          "Love my kids...",
+          "Love my life...",
+          "",
+          "Could do with a fucking kip though."
+        ]
+      },
+      {
+        "name": "Deep bass hit",
+        "note": "Tape stops",
+        "lines": []
+      }
+    ],
+    "artwork": "/assets/sleeves/three-in-the-morning-frequency.webp",
+    "thumbnail": "/assets/sleeves/three-in-the-morning-frequency-thumb.webp",
+    "artworkAlt": "3AM Frequency / No Sleep FM sleeve: the hooded Planner FM MC at a glowing late-night desk between holographic astronaut and fairy children, with a moonlit Cornish coast outside and a Same Shit Tomorrow note.",
+    "sleeveNote": "Headphones on when the house finally sleeps. Running on love and fumes."
+  },
+  {
     "id": "planner-fm",
     "title": "Planner FM: Diary Pressure",
     "subtitle": "Opening shift. Volume up.",
@@ -333,147 +474,6 @@
     "thumbnail": "/assets/sleeves/the-west-dont-rest-hooded-thumb.webp",
     "artworkAlt": "The West Don’t Rest: the hooded Planner FM MC at a rain-soaked Cornish repairs desk, with a stormy coast, icy blue lettering and violet radio equipment.",
     "sleeveNote": "Rain on the slate. Bass in the chest. Cornwall on the dial. The west don’t rest."
-  },
-  {
-    "id": "three-in-the-morning",
-    "title": "Three In The Morning",
-    "subtitle": "After hours. No sleep. Bass deep.",
-    "station": "PLANNER FM / AFTER HOURS",
-    "src": "/assets/three-in-the-morning.mp3",
-    "duration": 218.09,
-    "downloadName": "Three In The Morning - yoxall.net.mp3",
-    "lyrics": [
-      {
-        "name": "Intro",
-        "note": "Vinyl crackle, distant thunder, deep distorted voice",
-        "lines": [
-          "Yeah...",
-          "Three in the fucking morning.",
-          "House is quiet.",
-          "For about five minutes.",
-          "Planner FM...",
-          "After hours."
-        ]
-      },
-      {
-        "name": "DROP",
-        "note": "Filthy distorted 808, sinister phonk cowbell",
-        "lines": []
-      },
-      {
-        "name": "Verse 1",
-        "note": "Dark Cockney grime flow",
-        "lines": [
-          "Three-year-old girl, little angel in bed,",
-          "Never slept a full night, doing in my head!",
-          "Up at one, up at three, up at four,",
-          "Little feet coming padding across the floor.",
-          "",
-          "Six-year-old boy, little whirlwind of fun,",
-          "Solid as a nut, yeah, that's my son!",
-          "Absolute handful, heart made of gold,",
-          "Wouldn't swap either for the world, I'm told."
-        ]
-      },
-      {
-        "name": "Hook",
-        "note": "Deep aggressive vocals, crushing bass",
-        "lines": [
-          "NO SLEEP! (NAH!)",
-          "NO REST! (WHAT!)",
-          "THREE HOURS DOWN!",
-          "AND I'M DOING MY BEST!",
-          "",
-          "WORK TIRED! (OI!)",
-          "HOME TIRED! (YEAH!)",
-          "EVERYBODY'S SLEEPING!",
-          "BUT I'M STILL FUCKING WIRED!"
-        ]
-      },
-      {
-        "name": "Instrumental",
-        "note": "Distorted cowbell riff, sliding 808",
-        "lines": []
-      },
-      {
-        "name": "Verse 2",
-        "note": "Rapid gritty flow",
-        "lines": [
-          "Clock in at work, eyes half shut,",
-          "Another damn job, another fucking rut!",
-          "Damp on the ceiling, mould on the wall,",
-          "Deadlines ticking and the customers call.",
-          "",
-          "Back through the door, dad mode engaged,",
-          "Running on fumes but I'm back on the stage!",
-          "Dinner, bath, bedtime fight,",
-          "Love the little bastards with all of my might!"
-        ]
-      },
-      {
-        "name": "DJ Rewind",
-        "note": "Deep pitch-shifted voice",
-        "lines": [
-          "WHEEL IT!",
-          "ONE MORE TIME!",
-          "NOBODY FUCKING SLEEPS ROUND HERE!"
-        ]
-      },
-      {
-        "name": "DROP",
-        "note": "Enormous distorted sub-bass",
-        "lines": []
-      },
-      {
-        "name": "Verse 3",
-        "note": "Lower voice, dark rolling flow",
-        "lines": [
-          "House goes quiet, everyone's out,",
-          "Finally some peace, no kids about.",
-          "Headphones on, let the bassline rip,",
-          "Roll up a spliff, take a slow little hit.",
-          "",
-          "Smoke for the pain, let the mind unwind,",
-          "Another filthy bassline taking shape in my mind.",
-          "No sleep, no rest, but I've still got love,",
-          "Two little angels and the stars above."
-        ]
-      },
-      {
-        "name": "Final Hook",
-        "note": "Aggressive layered MC chants",
-        "lines": [
-          "NO SLEEP! (NAH!)",
-          "NO REST! (WHAT!)",
-          "HOUSE FULL OF LOVE!",
-          "AND I'M FUCKING KNACKERED!",
-          "",
-          "NO SLEEP! (OI!)",
-          "BASS DEEP! (BOH!)",
-          "THREE IN THE MORNING!",
-          "AND THE WHOLE HOUSE SLEEPS!"
-        ]
-      },
-      {
-        "name": "Outro",
-        "note": "Beat strips back to cowbell and sub",
-        "lines": [
-          "Love my kids...",
-          "Love my life...",
-          "",
-          "Could do with a fucking kip though."
-        ]
-      },
-      {
-        "name": "Deep bass hit",
-        "note": "Tape stops",
-        "lines": []
-      }
-    ],
-    "artwork": "/assets/sleeves/three-in-the-morning-frequency.webp",
-    "thumbnail": "/assets/sleeves/three-in-the-morning-frequency-thumb.webp",
-    "artworkAlt": "3AM Frequency / No Sleep FM sleeve: the hooded Planner FM MC at a glowing late-night desk between holographic astronaut and fairy children, with a moonlit Cornish coast outside and a Same Shit Tomorrow note.",
-    "sleeveNote": "Headphones on when the house finally sleeps. Running on love and fumes."
   },
   {
     "id": "boots-on-the-ground",
@@ -1795,7 +1795,7 @@
     "subtitle": "South side covered. Heart of gold. Foot down.",
     "station": "PLANNER FM / SOUTH SIDE",
     "src": "/assets/kelsey-south-side-in-gear-yoxall-net.mp3",
-    "duration": 246.0,
+    "duration": 246,
     "downloadName": "Kelsey - South Side in Gear - yoxall.net.mp3",
     "lyrics": [
       {
