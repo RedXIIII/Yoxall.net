@@ -8,7 +8,7 @@ function node() {
     getAttribute(key) {return this.attrs[key] || null;},
     setAttribute(key, value) {this.attrs[key] = value;}, focus() {this.focused = true;}};
 }
-function fixture({reduced = false, visualsOff = false, mode = 'allowed', catMode = 'allowed', ankhaMode = 'allowed', random = [0]} = {}) {
+function fixture({mini = false, reduced = false, visualsOff = false, mode = 'allowed', catMode = 'allowed', ankhaMode = 'allowed', random = [0]} = {}) {
   const names = ['release-audio','dancer-video','cat-video','ankha-video','meme-dancer','dancer-panel','dancer-hide','dancer-show','visual-toggle','meme-label'];
   const n = Object.fromEntries(names.map(id => [id, node()])), a = n['release-audio'];
   Object.assign(a, {paused: true, ended: false, error: null, playbackRate: 1});
@@ -35,6 +35,7 @@ function fixture({reduced = false, visualsOff = false, mode = 'allowed', catMode
   const math = Object.create(Math); let roll = 0;
   math.random = () => random[Math.min(roll++, random.length - 1)];
   const box = {document: doc, matchMedia: () => media, Promise, Math: math}; if (!reduced) box.PlannerFMVisuals = {};
+  if(mini){n['mini-audio']=a;delete n['release-audio'];}
   vm.runInNewContext(code, box);
   return {n, a, g, c, k, doc, media,
     off(value) {off = value; n['visual-toggle'].emit('click');},
@@ -112,5 +113,6 @@ function active(f, id) {
   const hidden = fixture({mode: 'deferred'}); await hidden.start(); hidden.a.paused = true; hidden.a.emit('pause');
   hidden.g.pending[0].reject(Error('interrupted')); await tick(); assert.equal(hidden.n['meme-dancer'].hidden, true); assert.equal(hidden.g.paused, true);
   vm.runInNewContext(code, {document: {getElementById: () => null}});
+  const mapRadio=fixture({mini:true});await mapRadio.start();active(mapRadio,'girl');mapRadio.a.paused=true;mapRadio.a.emit('pause');assert.equal(mapRadio.g.paused,true);
   console.log('PASS: first girl loop; random 1–3 girl / 1–2 cat turns plus random 1–2 Ankha plays; only the active silent clip loads/plays; fixed video rates leave music unchanged; hide/show, pause, buffering, hidden tabs, reduced motion and track changes preserve turns; failures and stale promises are isolated.');
 })().catch(error => {console.error(error); process.exitCode = 1;});

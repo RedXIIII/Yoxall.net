@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const audio = $('release-audio'), stage = $('meme-dancer');
+  const audio = $('release-audio') || $('mini-audio'), stage = $('meme-dancer');
   const panel = $('dancer-panel'), hide = $('dancer-hide'), show = $('dancer-show'), label = $('meme-label');
   const clips = [
     {id: 'girl', video: $('dancer-video'), rate: 140 / 155, maxLoops: 3, label: 'OFF THE CLOCK'},
