@@ -35,7 +35,7 @@ function fixture({mini = false, reduced = false, visualsOff = false, mode = 'all
   const math = Object.create(Math); let roll = 0;
   math.random = () => random[Math.min(roll++, random.length - 1)];
   const box = {document: doc, matchMedia: () => media, Promise, Math: math}; if (!reduced) box.PlannerFMVisuals = {};
-  if(mini){n['mini-audio']=a;delete n['release-audio'];}
+  if(mini){n['mini-audio']=a;delete n['release-audio'];n['meme-dancer'].dataset.clips='girl cat';}
   vm.runInNewContext(code, box);
   return {n, a, g, c, k, doc, media,
     off(value) {off = value; n['visual-toggle'].emit('click');},
@@ -113,6 +113,6 @@ function active(f, id) {
   const hidden = fixture({mode: 'deferred'}); await hidden.start(); hidden.a.paused = true; hidden.a.emit('pause');
   hidden.g.pending[0].reject(Error('interrupted')); await tick(); assert.equal(hidden.n['meme-dancer'].hidden, true); assert.equal(hidden.g.paused, true);
   vm.runInNewContext(code, {document: {getElementById: () => null}});
-  const mapRadio=fixture({mini:true});await mapRadio.start();active(mapRadio,'girl');mapRadio.a.paused=true;mapRadio.a.emit('pause');assert.equal(mapRadio.g.paused,true);
+  const mapRadio=fixture({mini:true});await mapRadio.start();active(mapRadio,'girl');mapRadio.g.finish();await tick();active(mapRadio,'cat');mapRadio.c.finish();await tick();active(mapRadio,'girl');assert.equal(mapRadio.k.calls,0);assert.equal(mapRadio.k.getAttribute('src'),null);mapRadio.a.paused=true;mapRadio.a.emit('pause');assert.equal(mapRadio.g.paused,true);
   console.log('PASS: first girl loop; random 1–3 girl / 1–2 cat turns plus random 1–2 Ankha plays; only the active silent clip loads/plays; fixed video rates leave music unchanged; hide/show, pause, buffering, hidden tabs, reduced motion and track changes preserve turns; failures and stale promises are isolated.');
 })().catch(error => {console.error(error); process.exitCode = 1;});

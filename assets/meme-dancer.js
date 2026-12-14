@@ -8,8 +8,8 @@
     // The uploaded cat clip’s measured nodding cadence is approximately 123 BPM.
     {id: 'cat', video: $('cat-video'), rate: 140 / 123, maxLoops: 2, label: 'CAT ON CALL'},
     {id: 'ankha', video: $('ankha-video'), rate: 140 / 110, maxLoops: 2, label: 'NILE SHIFT'}
-  ];
-  if (!audio || !stage || !panel || !hide || !show || clips.some(clip => !clip.video)) return;
+  ].filter(clip => !stage?.dataset.clips || stage.dataset.clips.split(' ').includes(clip.id));
+  if (!clips.length || !audio || !stage || !panel || !hide || !show || clips.some(clip => !clip.video)) return;
   const motion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
   // Open with exactly one girl loop; subsequent turns use each clip’s random range.
   let active = 0, remaining = 1, dismissed = false, buffering = false, attempt = 0;
