@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const code=fs.readFileSync(__dirname+'/assets/mini-waveform.js','utf8'),tick=()=>new Promise(r=>setImmediate(r));
 function emitter(){return {events:{},addEventListener(name,fn){(this.events[name]||=[]).push(fn);},emit(name){for(const fn of this.events[name]||[])fn();}};}
-function fixture({supported=true,reduced=false,resumeFails=false,analyserFails=false,readFails=false}={}){
+function fixture({supported=true,reduced=false,resumeFails=false,analyserFails=false,readFails=false,amplitude=64}={}){
  const audio=Object.assign(emitter(),{paused:true,ended:false,muted:false,volume:.65});audio.play=audio.pause=()=>{throw Error('Waveform changed music playback');};
  const points=[],paint={clearRect(){},beginPath(){},moveTo(x,y){points.push([x,y]);},lineTo(x,y){points.push([x,y]);},stroke(){},setTransform(){}};
  const canvas={dataset:{},getContext:()=>paint,getBoundingClientRect:()=>({width:96,height:28})},document=Object.assign(emitter(),{hidden:false,getElementById:id=>id==='mini-audio'?audio:id==='mini-waveform'?canvas:null}),motion=Object.assign(emitter(),{matches:reduced});
@@ -10,7 +10,7 @@ function fixture({supported=true,reduced=false,resumeFails=false,analyserFails=f
   constructor(){this.state='suspended';this.destination={type:'destination'};this.connections=[];contexts.push(this);}
   async resume(){if(resumeFails)throw Error('Not activated');this.state='running';}
   createMediaElementSource(element){assert.equal(element,audio);sources++;return {connect:target=>this.connections.push(target)};}
-  createAnalyser(){if(analyserFails)throw Error('Unavailable');return {fftSize:0,getByteTimeDomainData(array){reads++;if(readFails)throw Error('Unavailable');for(let i=0;i<array.length;i++)array[i]=i%16<8?192:64;}};}
+  createAnalyser(){if(analyserFails)throw Error('Unavailable');return {fftSize:0,getByteTimeDomainData(array){reads++;if(readFails)throw Error('Unavailable');for(let i=0;i<array.length;i++)array[i]=128+(i%16<8?amplitude:-amplitude);}};}
  }
  const window=Object.assign(emitter(),{devicePixelRatio:3,...(supported?{AudioContext}:{})});
  vm.runInNewContext(code,{window,document,matchMedia:()=>motion,Uint8Array,Promise,requestAnimationFrame:fn=>{const id=++serial;frames.set(id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id)});
@@ -24,5 +24,7 @@ function fixture({supported=true,reduced=false,resumeFails=false,analyserFails=f
  for(const options of [{supported:false},{reduced:true},{resumeFails:true}]){const f=fixture(options);f.api.activate();await tick();assert.equal(f.sources,0);assert.equal(f.audio.paused,true);}
  const f=fixture({analyserFails:true});f.api.activate();await tick();assert.equal(f.contexts[0].connections[0],f.contexts[0].destination,'analyser failure keeps direct audible output');assert.equal(f.frames.size,0);
  const failed=fixture({readFails:true});failed.api.activate();await tick();failed.audio.paused=false;failed.audio.emit('playing');failed.step(100);assert.equal(failed.frames.size,0);assert.equal(failed.audio.paused,false);
+ const quiet=fixture({amplitude:2});quiet.api.activate();await tick();quiet.audio.paused=false;quiet.audio.emit('playing');for(let i=0;i<12;i++)quiet.step(100+i*50);assert(Math.max(...quiet.points.map(([,y])=>Math.abs(y-14)))>3.5,'quiet samples get a visible waveform');assert.equal(quiet.audio.volume,.65,'display sensitivity never changes the volume');
+ const silent=fixture({amplitude:0});silent.api.activate();await tick();silent.audio.paused=false;silent.audio.emit('playing');silent.points.length=0;silent.step(100);assert(silent.points.every(([,y])=>y===14),'digital silence remains a flat line');
  console.log('PASS: real waveform samples, capped drawing, one source/direct output, safe activation, pause/mute/hidden/reduced-motion handling and isolated analyser failure.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
