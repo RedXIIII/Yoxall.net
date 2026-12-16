@@ -31,15 +31,84 @@
   });
   const directory=document.querySelector('[data-source-directory]');
   if(directory){const input=directory.querySelector('[data-source-search]');const entries=[...directory.querySelectorAll('.source-entry')];input.addEventListener('input',()=>{const query=input.value.trim().toLowerCase();let count=0;entries.forEach(entry=>{entry.hidden=!entry.dataset.sourceText.includes(query);if(!entry.hidden)count++;});directory.querySelector('[data-directory-status]').textContent=`${count} source groups match`;});}
-  function row(record){const link=document.createElement('a');link.className='file-row';link.href=fileUrl(record.id);const span=(cls,text)=>{const n=document.createElement('span');n.className=cls;n.textContent=text;return n};const name=span('file-name','');name.append(span('file-title',record.title),span('file-hook',record.hook));link.append(span('file-number',String(records.indexOf(record)+1).padStart(3,'0')),name,span('file-year',record.year),span('file-status',record.status),span('row-arrow','↗'));return link;}
-  if($('modern-index')){
-    let filter='all';
-    function renderHome(){const query=$('archive-search').value.trim().toLowerCase();const matches=r=>[r.title,r.hook,r.category,r.summary,r.region,...r.facts].join(' ').toLowerCase().includes(query);const modern=records.filter(r=>r.collection==='modern'&&(filter==='all'||r.category===filter)&&matches(r));const ancient=records.filter(r=>r.collection==='ancient'&&matches(r));const current=records.filter(r=>r.collection==='current'&&matches(r));
-      $('modern-index').replaceChildren(...modern.slice(0,query?100:8).map(row));$('ancient-index').replaceChildren(...ancient.slice(0,query?100:6).map(row));if($('current-preview'))$('current-preview').replaceChildren(...current.slice(0,query?100:4).map(row));
-      $('search-status').textContent=query?`${modern.length} documented · ${ancient.length} ancient · ${current.length} current matches`:`A selection from ${records.filter(r=>r.collection==='modern').length} documented files`;$('ancient-search-status').textContent=query?`${ancient.length} ancient files match`:'The first six files. Continue into the full collection.';
-      if(!modern.length){const p=document.createElement('p');p.className='empty-state';p.textContent='No documented files match. Ancient and current matches appear below.';$('modern-index').append(p);}
+  if ($('modern-index')) {
+    const search = $('archive-search');
+    const filters = document.querySelectorAll('[data-filter]');
+    const status = $('search-status');
+    let filter = 'all';
+
+    // Index once and reuse each link when a search changes the visible rows.
+    const items = records.map((record, index) => ({
+      record, number: String(index + 1).padStart(3, '0'),
+      text: [record.title, record.hook, record.category, record.summary, record.region,
+        ...record.facts, record.year, record.status].join(' ').toLowerCase()
+    }));
+    const documentedCount = items.filter(item => item.record.collection === 'modern').length;
+    function row(item) {
+      if (item.link) return item.link;
+      const {record, number} = item;
+      const link = document.createElement('a');
+      link.className = 'file-row';
+      link.href = fileUrl(record.id);
+      const span = (cls, text) => {
+        const node = document.createElement('span');
+        node.className = cls;
+        node.textContent = text;
+        return node;
+      };
+      const name = span('file-name', '');
+      name.append(span('file-title', record.title), span('file-hook', record.hook));
+      const arrow = span('row-arrow', '↗');
+      arrow.setAttribute('aria-hidden', 'true');
+      link.append(span('file-number', number), name, span('file-year', record.year),
+        span('file-status', record.status), arrow);
+      item.link = link;
+      return link;
     }
-    $('archive-search').addEventListener('input',renderHome);document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(n=>n.setAttribute('aria-pressed',String(n===button)));renderHome();}));renderHome();
+    function matchCount(items, label, id) {
+      const text = items.length + ' ' + label;
+      if (!items.length) return text;
+      const link = document.createElement('a');
+      link.href = '#' + id;
+      link.textContent = text;
+      return link;
+    }
+    function renderHome() {
+      const query = search.value.trim().toLowerCase();
+      const matches = query ? items.filter(item => item.text.includes(query)) : items;
+      const modern = matches.filter(({record}) => record.collection === 'modern' &&
+        (filter === 'all' || record.category === filter));
+      const ancient = matches.filter(({record}) => record.collection === 'ancient');
+      const current = matches.filter(({record}) => record.collection === 'current');
+      const preview = !query && filter === 'all';
+      $('modern-index').replaceChildren(...(preview ? modern.slice(0, 8) : modern).map(row));
+      $('ancient-index').replaceChildren(...(query ? ancient : ancient.slice(0, 6)).map(row));
+      $('current-preview').replaceChildren(...(query ? current : current.slice(0, 4)).map(row));
+      if (query) {
+        status.replaceChildren(modern.length + ' documented · ',
+          matchCount(ancient, 'ancient', 'ancient-index'), ' · ',
+          matchCount(current, 'current', 'current-preview'), ' matches');
+      } else {
+        status.textContent = preview ? 'A selection from ' + documentedCount + ' documented files'
+          : modern.length + ' of ' + documentedCount + ' documented files';
+      }
+      $('ancient-search-status').textContent = query ? ancient.length + ' ancient files match'
+        : 'The first six files. Continue into the full collection.';
+      if (!modern.length) {
+        const p = document.createElement('p');
+        p.className = 'empty-state';
+        p.textContent = ancient.length || current.length ? 'No documented files match. See the matches below.'
+          : 'No files match. Try a broader search or another filter.';
+        $('modern-index').append(p);
+      }
+    }
+    search.addEventListener('input', renderHome);
+    filters.forEach(button => button.addEventListener('click', () => {
+      filter = button.dataset.filter;
+      filters.forEach(node => node.setAttribute('aria-pressed', String(node === button)));
+      renderHome();
+    }));
+    renderHome();
   }
   const scenes=[
     {id:'mkultra',title:'They drugged people who never agreed to an experiment.',description:'Project MKULTRA. The CIA’s covert experiments on human behaviour.',image:'/the-record/assets/mkultra-hearing.jpg',alt:'Cover of the 1977 US Senate hearing on Project MKULTRA'},
@@ -48,7 +117,7 @@
   ];
   let activeScene=0,storiesPaused=false,heroVisible=true;const scenePause=$('scene-pause');
   function showScene(index){activeScene=index;const scene=scenes[index],record=records.find(r=>r.id===scene.id);$('scene-number').textContent=String(index+1).padStart(2,'0');$('scene-year').textContent=record.year;$('scene-status').textContent=record.status.toUpperCase();$('scene-title').textContent=scene.title;$('scene-description').textContent=scene.description;const img=$('evidence-visual').querySelector('img');img.src=scene.image;img.alt=scene.alt;document.querySelectorAll('[data-scene]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.scene)===index)));}
-  function updateStories(){if(!scenePause)return;scenePause.disabled=!motion;scenePause.setAttribute('aria-pressed',String(storiesPaused));scenePause.textContent=!motion?'Stories paused':storiesPaused?'Play stories':'Pause stories';}
+  function updateStories(){if(!scenePause)return;scenePause.disabled=!motion;scenePause.setAttribute('aria-pressed',String(!motion||storiesPaused));scenePause.textContent=!motion?'Stories paused':storiesPaused?'Play stories':'Pause stories';}
   if(scenePause){document.querySelectorAll('[data-scene]').forEach(button=>button.addEventListener('click',()=>{showScene(Number(button.dataset.scene));storiesPaused=true;updateStories();}));$('scene-open').addEventListener('click',()=>location.assign(fileUrl(scenes[activeScene].id)));scenePause.addEventListener('click',()=>{storiesPaused=!storiesPaused;updateStories();});setInterval(()=>{if(motion&&!storiesPaused&&heroVisible&&!document.hidden)showScene((activeScene+1)%scenes.length);},9000);}
   const canvas=$('matrix-rain');const ctx=canvas?.getContext('2d');const glyphs='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝ0123456789';let streams=[],width=0,height=0,raf=0,lastFrame=0;
   function drawRain(delta){if(!ctx)return;ctx.clearRect(0,0,width,height);ctx.font='13px "IBM Plex Mono",monospace';streams.forEach(s=>{s.y+=s.speed*delta;if(s.y-s.length*18>height)s.y=-Math.random()*400;for(let i=0;i<s.length;i++){const y=s.y-i*18;if(y< -18||y>height+18)continue;const alpha=Math.pow(1-i/s.length,1.7)*s.brightness;ctx.fillStyle=i===0?`rgba(207,255,220,${alpha})`:`rgba(92,235,129,${alpha*.88})`;if(delta&&Math.random()<.004)s.characters[i]=glyphs[Math.floor(Math.random()*glyphs.length)];ctx.fillText(s.characters[i],s.x,y);}});}

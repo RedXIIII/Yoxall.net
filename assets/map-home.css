@@ -20,3 +20,21 @@
 .radio-panel{max-height:calc(100dvh - 58px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3e664b transparent}.mini-art{display:block;float:none;width:min(190px,100%);height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto 16px;border:1px solid #477156;border-radius:6px;box-shadow:0 10px 28px #0005}.mini-info{clear:both}.mini-info label{font-size:.75rem;margin-bottom:7px}.mini-info select{width:100%;font-size:.9rem;padding:9px 26px 9px 8px}.mini-transport{justify-content:center}.radio-panel-head{margin-bottom:15px}@media(max-height:600px){.mini-art{width:140px;margin-bottom:10px}.radio-panel{max-height:calc(100dvh - 58px)}}
 
 .site-is-fullscreen .radio-panel{position:fixed;top:auto;right:10px;bottom:calc(56px + env(safe-area-inset-bottom,0px));width:min(300px,calc(100vw - 20px));max-height:calc(100dvh - 76px)}
+
+/* The record sleeve is requested on expansion. Leave the rest of the map interactive. */
+.sitebar nav a,.sitebar .site-fullscreen,.sitebar .site-nav-toggle{min-height:32px;align-content:center}
+.sitebar nav a:hover,.sitebar nav a:focus-visible,.sitebar .sitebrand:hover{color:#b1fcd0}
+.sitebar .mini-seek input{height:26px;cursor:pointer}
+.sitebar .mini-seek{margin:5px 0 8px}
+.sitebar .mini-seek span{font-variant-numeric:tabular-nums;color:#b1cfbf}
+.radio-panel .mini-transport button{width:48px;height:36px}
+.radio-panel .mini-transport button:hover{background:#20412f}
+.radio-panel .mini-volume input{height:28px}
+.map-recovery{position:fixed;z-index:30;top:28%;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 15px;color:#def4e7;background:#081e14;border:1px solid #4b7b60;border-radius:5px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 8px 24px #0008}
+.map-recovery button{margin:4px 0 4px 8px;color:#072014;border:0;border-radius:3px;background:#a8efc4;padding:8px 12px;font-weight:600;cursor:pointer}
+@media(max-width:700px){
+ .sitebar .site-nav-toggle,.sitebar .site-fullscreen{width:32px}
+ body:not(.site-is-fullscreen) .radio-panel{position:fixed;top:46px;right:8px}
+ .sitebar{backdrop-filter:none;background:#04110c}
+}
+@media(max-width:350px){.sitebar .site-nav-toggle,.sitebar .site-fullscreen{width:28px}}

@@ -1,3 +1,9 @@
-/* A discreet route back to the music, kept separate from the preserved archive. */
-.planner-return{position:fixed;bottom:12px;left:12px;z-index:100;display:flex;align-items:center;min-height:40px;padding:10px 13px;border:1px solid #5e8b7055;background:#080e0be8;color:#a3c5ad;font:10px/1.4 monospace;text-decoration:none;letter-spacing:.08em;box-shadow:0 3px 20px #0006}
+/* A discreet route back to the map, kept separate from the preserved archive. */
+.planner-return{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:100;display:flex;align-items:center;min-height:40px;padding:10px 13px;border:1px solid #5e8b7055;background:#080e0be8;color:#a3c5ad;font:10px/1.4 monospace;text-decoration:none;letter-spacing:.08em;box-shadow:0 3px 20px #0006}
 .planner-return:hover,.planner-return:focus-visible{color:#d3f7d8;border-color:#a3c5ad;outline:2px solid #a3c5ad;outline-offset:3px}
+
+@media screen {
+  html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  .site-footer{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
+@media print{.planner-return{display:none}}

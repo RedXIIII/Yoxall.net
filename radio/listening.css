@@ -1,0 +1,111 @@
+/* Keep the player reachable while browsing records or reading a long lyric sheet. */
+html { scroll-padding-top: 5rem; }
+.deck-volume {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #d9dcda;
+  font: 700 .75rem/1.4 Consolas, monospace;
+  letter-spacing: .08em;
+  margin: 6px 0 12px;
+}
+.deck-volume input { flex: 1; min-width: 0; margin: 0; accent-color: var(--acid); height: 30px; cursor: pointer; }
+.deck-volume output { width: 4ch; text-align: right; color: var(--acid); }
+.listening-bar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  padding: 8px 4px;
+  background: var(--ink);
+  border-block: 1px solid var(--line);
+  color: var(--acid);
+  font: bold .75rem/1.4 var(--mono);
+  text-transform: uppercase;
+}
+.listening-bar button, .listening-bar a {
+  display: grid;
+  min-height: 44px;
+  align-content: center;
+}
+.listening-bar button {
+  border: 0;
+  background: var(--acid);
+  color: var(--ink);
+  text-transform: inherit;
+  width: 5rem;
+}
+.quick-track { flex: 1; min-width: 0; }
+.quick-track span { font-size: .625rem; letter-spacing: .1em; }
+.quick-track strong {
+  font: bold .9rem/1.45 Arial, sans-serif;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--paper);
+}
+.listening-bar a:hover, .listening-bar button:hover,
+.lyrics-intro a:hover, .masthead nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.record-browser:focus-visible, #player:focus-visible { outline: 3px solid var(--acid); }
+.record-card[data-far="true"] { will-change: auto; }
+.tracklist { border-top: 0; }
+.track-link:focus-visible { outline-offset: -2px; }
+
+/* The mono dial markings can stay compact while controls and copy remain readable. */
+.masthead nav, .masthead-note, .edition,
+.release-actions button, .release-actions a, .lyrics > summary,
+.crate-topline, .crate-controls > span, .section-heading > span,
+.track-number, .track-time, .seek-row, .eyebrow { font-size: .75rem; }
+.release-kicker, .release-facts, .record-help, .player-topline, .now-track > div > span,
+.album-title > span, .hero-aside small, .liner-note > span, .dancer-show,
+.drop-copy > span, .signal-heading, .signal-heading button { font-size: .6875rem; }
+.transport button span, .record-catalogue, .explicit-tag { font-size: .625rem; }
+.release-intro, .now-track p, .sleeve-notes p, .sleeve-story, .lyrics-intro,
+.track-info strong { font-size: .9375rem; }
+.track-info small, .lyric-block h3, .lyric-note { font-size: .8125rem; line-height: 1.5; }
+.lyric-lines, .lyric-hook .lyric-lines { font-size: 1rem; line-height: 1.8; }
+.lyrics-intro a { color: var(--acid); text-decoration: underline; }
+.release-copy { container-type: inline-size; }
+.release-copy h1 { white-space: normal; font-size: clamp(2rem, 14cqi, 5.5rem); }
+.masthead, .masthead nav, .section-heading, .release-actions, .release-footer,
+.signal-heading { flex-wrap: wrap; }
+.masthead nav { color: #bdd1df; }
+.release-actions a, .release-actions button, .signal-heading button,
+.transport button, .dancer-show, .masthead nav a { min-height: 44px; }
+.release-actions a { display: flex; align-items: center; color: var(--acid); }
+.release-actions { column-gap: 12px; row-gap: 4px; }
+.release-footer { font-size: .6875rem; padding-right: 45px; }
+.signal-heading button { padding-inline: 6px; }
+.now-track, .track-info, .release-kicker, .drop-copy { overflow-wrap: anywhere; }
+.transport button { flex-direction: column; gap: 5px; white-space: normal; }
+.track-link { grid-template-columns: 1.3rem auto minmax(0,1fr) 2rem .8rem; }
+.track-indicator { font-size: .75rem; }
+.crew-stamp { position: static; margin: 1rem 0; transform: none; }
+.meme-dancer { pointer-events: none; }
+.meme-dancer button { pointer-events: auto; }
+
+@media (max-width: 680px) {
+  .masthead { padding-top: 15px; gap: 6px; }
+  .masthead nav { width: 100%; gap: 8px; justify-content: space-between; }
+  .masthead .station-brand { font-size: .875rem; }
+  .section-heading { gap: 8px; }
+  .release-kicker, .release-facts { flex-wrap: wrap; }
+  .record-help { letter-spacing: 0; }
+  .listening-bar { gap: 10px; font-size: .6875rem; }
+  .listening-bar button { width: 3.5rem; }
+  .quick-track strong { font-size: .8125rem; }
+}
+@media (max-width: 480px) {
+  .track-link { gap: 7px; padding-inline: 2px; }
+  .track-info strong { font-size: .875rem; }
+  .track-info small { font-size: .75rem; }
+  .tracklist .section-heading .eyebrow { font-size: .6875rem; }
+  .release-footer { padding-bottom: 70px; }
+}
+@media (max-height: 340px) {
+  .listening-bar { position: static; }
+  html { scroll-padding-top: 1rem; }
+}

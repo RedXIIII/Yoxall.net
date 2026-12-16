@@ -296,7 +296,15 @@
       }
     });
   }
-  audio.volume = 0.7;
+  if (window.setupRadioVolume && $('music-volume')) {
+    window.setupRadioVolume(audio, $('music-volume'), $('music-volume-value'));
+    audio.addEventListener('volumechange', () => {
+      mute.setAttribute('aria-pressed', String(audio.muted));
+      mute.querySelector('span').textContent = audio.muted ? 'SOUND OFF' : 'SOUND ON';
+    });
+  } else {
+    audio.volume = 0.30;
+  }
   audio.controls = false;
   audio.hidden = true;
   audio.loop = false;
