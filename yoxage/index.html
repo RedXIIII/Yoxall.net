@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' blob:;media-src https://media.yoxall.net;connect-src https://media.yoxall.net;manifest-src 'self';base-uri 'none';form-action 'none';object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#060e0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yoxage Net">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>Yoxage Net</title>
+</head>
+<body>
+<main id="app">
+<section id="entry" class="centre">
+<div class="panel">
+<div class="insignia"><img src="./icon-180.png" alt="" width="90" height="90"></div>
+<p class="kicker">Guard the signal</p>
+<h1>Yoxage Net</h1>
+<p class="host">media.yoxall.net</p>
+<details id="install">
+<summary>Install on iPhone</summary>
+<p>Open this page in Safari. Tap Share, then <b>Add to Home Screen</b>. Turn on <b>Open as Web App</b> if shown and tap Add. Open the helmet icon to sign in.</p>
+</details>
+<form id="login" method="post" autocomplete="on">
+<label>Username<input id="username" required autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"></label>
+<label>Password<input id="password" required type="password" autocomplete="current-password"></label>
+<button class="primary" id="sign" type="submit">Sign in</button>
+<div class="divide">or</div>
+<button type="button" id="pair">Use Quick Connect</button>
+</form>
+<section hidden id="pairing">
+<p>On a signed-in device, open your profile and select <b>Quick Connect</b>. Approve this code only on your own device.</p>
+<output id="code"></output>
+<button id="cancel">Cancel pairing</button>
+</section>
+<p role="status" id="entryStatus"></p>
+<small>Sign in with your media account. This app keeps your session in memory only.</small>
+<noscript>Enable JavaScript to use your library.</noscript>
+</div>
+</section>
+<section id="library" hidden>
+<header><button hidden id="back">‹ Back</button><img src="./icon-180.png" width="42" height="42" id="badge" alt=""><b>Yoxage Net</b><button id="userMenu" aria-label="Account and help">Account</button></header>
+<div id="shelf">
+<form id="search" role="search"><input id="term" type="search" placeholder="Search films and series" aria-label="Search films and series" enterkeyhint="search" required><button type="submit">Search</button></form>
+<nav aria-label="Library sections"><button data-tab="recent">Latest</button><button data-tab="films">Films</button><button data-tab="series">Series</button><button data-tab="resume">Resume</button></nav>
+<p class="kicker" id="range"></p>
+<h2 id="heading"></h2>
+<p role="status" id="shelfStatus"></p><button hidden id="retry">Try again</button>
+<div id="grid"></div>
+<div class="actions"><button id="prev">Previous</button><button id="next">Next page</button></div>
+</div>
+<article id="detail" hidden>
+<div class="intro"><div id="poster"></div><div><p id="kind" class="kicker"></p><h2 id="title"></h2><p id="meta"></p></div></div>
+<p id="description"></p>
+<div id="player" hidden>
+<video id="video" controls playsinline x-webkit-airplay="allow" preload="metadata" controlslist="nodownload" aria-label="Video player"></video>
+<p role="status" id="playStatus"></p>
+<div class="actions"><button id="cast" class="primary"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M6 17H2V4h20v13h-4" stroke="currentColor" fill="none" stroke-width="2"/><path d="M12 13 4 22h16Z" fill="currentColor"/></svg> AirPlay</button><button id="stop">Stop</button></div>
+</div>
+<div id="playOptions">
+<button id="play" class="primary">Play</button>
+<button hidden id="restart">Start from beginning</button>
+<label class="check"><input type="checkbox" id="original">Use original file</label>
+<small>Try this for a compatible MP4 if the standard stream won’t play.</small>
+</div>
+<details id="help"><summary>Watch on Sky Glass or Apple TV</summary>
+<p>Join the TV’s Wi-Fi and enable AirPlay on the TV. Start the video here, tap AirPlay and select the TV. If a code appears, enter it on your iPhone.</p>
+<p>If the TV offers mirroring only, open Control Centre and choose Screen Mirroring. Your whole screen will be visible.</p></details>
+<small>Use only a trusted TV. AirPlay may pass the TV a playback link containing your session token. Sign out when you finish.</small>
+<p><a id="fallback" target="_blank" rel="noopener noreferrer" href="https://media.yoxall.net/">Open media site instead ↗</a></p>
+</article>
+</section>
+</main>
+<dialog id="account"><p class="kicker">Signed in</p><h2 id="name"></h2><p>Yoxage Net for iPhone · 1.0</p><p>Your server can be at home. AirPlay needs your phone and TV on the same Wi-Fi.</p><button id="logout">Sign out</button><button id="close" class="primary">Done</button></dialog>
+<script src="./app.js"></script>
+</body></html>
